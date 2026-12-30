@@ -41,4 +41,3 @@ python3 tools/build_release.py
 
 This writes two ZIP files into `dist/`. In your GitHub repository, create a release tagged `v1.9.1` and attach those two files. GitHub Releases can host distributable archives separately from the source tree.
 
-**Note:** This release's Windows v1.9.1 modifications have not been verified on a real Windows 11 machine, so describe it accurately in the Release notes.
