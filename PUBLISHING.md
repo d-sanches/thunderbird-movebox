@@ -1,11 +1,11 @@
 # Publishing to GitHub
 
-This folder is a prepared repository, **not yet an online GitHub repository**.
+Repository: **https://github.com/d-sanches/thunderbird-movebox**. The software is open source under the [MIT License](LICENSE).
 
 ## Before publishing
 
 1. Review the code and the documentation for sensitive identifiers or personal data.
-2. Decide whether to add an open-source license. No license is included, so standard copyright restrictions apply.
+2. Keep the MIT License (`LICENSE`) and copyright notice in all distributed copies.
 3. Decide on the repository owner/organization and whether it should be public.
 
 ## Publish with GitHub CLI

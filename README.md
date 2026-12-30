@@ -81,6 +81,6 @@ See [CHANGELOG.md](CHANGELOG.md) for release history and [SECURITY.md](SECURITY.
 
 **Created:** November 2, 2026 · **Current release:** v1.9.1 (November 14, 2026) · **Numbered versions:** 11 (v1.0 through v1.9.1).
 
-**Copyright © 2026 Douglas Sanches. All rights reserved.**
+**Copyright © 2026 Douglas Sanches.**
 
-**Licensing:** This repository currently has **no public reuse license**. Publishing source on GitHub does not automatically grant permission to copy, modify, or redistribute it beyond GitHub's applicable terms. The author can add a license (for example, MIT) later. See [GitHub's licensing guide](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository).
+**Open-source license:** [MIT License](LICENSE). You may use, modify, distribute and sublicense this software, including commercially, provided the copyright and license notice are retained. The software is provided **as is**, without warranty.
