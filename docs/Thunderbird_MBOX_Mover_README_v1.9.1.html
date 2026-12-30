@@ -1,0 +1,385 @@
+Thunderbird MBOX Mover v1.9.1 · Documentation
+THUNDERBIRD MBOX MOVER
+MADE BY DOUGLAS SANCHES
+EnglishEspañolPortuguês (BR)
+Documentation / v1.9.1 · Current documentation
+Thunderbird
+MBOX Mover
+A local-first mailbox archive utility
+Move downloaded Thunderbird IMAP mailboxes into Local Folders without duplicating large MBOX files on the same volume. Interactive account selection, progress monitoring, and transaction recovery for Windows and Linux.
+Windows instructions ↘Linux instructions ↘
+Created
+November 2, 2026
+Release date
+November 14, 2026
+Numbered versions
+11 releases · v1.0–v1.9.1
+Creator & owner
+Douglas Sanches
+ON THIS PAGE
+OverviewRequirementsWindows 11LinuxUsing the appSafety & limitationsVersion historyOwnership
+Works offline · No external fonts, scripts, or services required
+01 / Start here
+What this program does
+Thunderbird MBOX Mover finds Thunderbird profiles and their IMAP accounts, lets the user choose what to process, and relocates locally stored MBOX files into Thunderbird Local Folders. It keeps the folder hierarchy and creates empty parent markers when needed.
+01Automatic discovery
+Scans standard profiles plus supported Linux Snap/Flatpak locations, then shows available choices.
+02You stay in control
+Choose the profile and the IMAP account. A dry run shows what would happen before the real move.
+03No bulk copying
+Uses same-volume filesystem renames, avoiding another full 26+ GB copy.
+04Progress & recovery
+Reports mailbox count and progress, with a transaction journal for interrupted operations.
+02 / System
+Requirements
+Windows 11 with Windows PowerShell and the included .cmd launcher; no Python required.
+Linux with Bash, Python 3 (standard library), and an interactive terminal at least 68 × 20.
+Thunderbird must be completely closed during moves and recovery. The selected account should have its messages fully downloaded for offline use.
+Source and destination must be on the same filesystem / volume. The utility does not perform a cross-volume data copy.
+03 / Windows
+Run on Windows 11
+01
+Extract the Windows folder from the v1.9.1 ZIP. Keep START_Windows.cmd and Thunderbird_MBOX_Mover_Windows.ps1 together.
+02
+Close Thunderbird completely.
+03
+Double-click START_Windows.cmd. No administrator privileges are normally required.
+04
+Select a discovered profile, then select the IMAP account you want to process.
+05
+Use [2] Dry run first; then [3] Move to confirm the chosen account.
+If an older operation left a journal, use [4] Recovery before starting another move. Version 1.9 includes compatibility with interrupted Windows v1.8 journals.
+04 / Linux
+Run on Linux
+Extract the Linux folder from the ZIP, open a terminal in that folder, then run:
+bash
+chmod +x Thunderbird_MBOX_Mover_Linux_v1.9.1.sh
+./Thunderbird_MBOX_Mover_Linux_v1.9.1.sh
+01
+Close Thunderbird completely.
+02
+Choose your Thunderbird profile from the automatically discovered list.
+03
+Review the IMAP accounts and choose which one to simulate or move.
+The Linux variant supports regular Thunderbird profiles, Snap, Flatpak, and common portable locations. Profile discovery is automatic; selection is yours.
+05 / Interface
+Main menu
+Both editions use these same core actions. Menu wording may differ slightly between platforms.
+[1]
+Inventory
+List accounts, mailbox files, and detected folders without changes.
+[2]
+Dry run
+Choose an account and preview the operation; nothing moves.
+[3]
+Move
+Choose an account and confirm relocation to Local Folders.
+[4]
+Recovery
+Inspect and recover a pending or interrupted transaction.
+[5]
+Change profile
+Choose a different discovered Thunderbird profile.
+[0]
+Exit
+Close the application.
+06 / Data integrity
+Safety & limitations
+⚠ Read this before moving corporate email
+This utility performs a move, not an independent backup. Verify archived messages and attachments with Thunderbird offline before reconnecting the old IMAP account. Do not delete recovery journals.
+Offline cache ≠ full server mailbox
+The app relocates MBOX data already on disk. It does not download mail from IMAP, verify server completeness, or remove messages from the server. Reconnection may download them again.
+.msf files are indexes
+An index-only folder contains no locally available MBOX message content. The app can create empty folder markers, but it cannot invent missing emails.
+Partial folder structures
+A missing parent MBOX can be represented by an empty file so nested folders display properly. This is a structural placeholder, not a message archive.
+Errors and rollback
+If a move fails, inspect the result and use Recovery. Do not delete or manually edit the .tb-mbox-mover-journals directory.
+Verification note v1.9.1 — The tool checks whether an MBOX actually exists before showing INDEX ONLY, including case/Unicode mismatches. An .msf by itself still cannot recover mail that was never downloaded.
+Platform validation — Linux v1.9.1 was checked against simulated Thunderbird profiles. Windows v1.9 was tested successfully by the project owner; the new Windows v1.9.1 inventory changes have not yet been validated on Windows 11. Neither is a substitute for verification of each corporate mailbox after movement.
+07 / Changelog
+Development history
+Eleven numbered releases from v1.0 through v1.9.1 were produced between November 2 and November 14, 2026. Some iterations targeted only one operating system. The items below summarize major changes, not independent compatibility certifications.
+v1.0
+Initial Linux/Windows terminal application concept, menu and mailbox movement.
+v1.1
+Account and folder discovery, expanded inventory.
+v1.2
+Startup and profile-selection flow adjustments.
+v1.3
+Profile discovery refinements and interactive selection.
+v1.4
+Linux Thunderbird lock detection and dry-run flow fixes.
+v1.5
+Gmail-style folder trees, missing parent markers and index-only folder handling.
+v1.6
+Windows account-first selection and per-account error handling.
+v1.7
+Safer direct rename of existing MBOX files; fewer unnecessary content reads.
+v1.8
+Empty-folder markers and unindexed Trash handling; move/recovery refinements.
+v1.9
+Windows journal-writing and rollback compatibility fixes; corresponding Linux package.
+v1.9.1
+Recheck MBOX existence before reporting INDEX ONLY; protect existing files from empty placeholders on Windows and Linux.
+08 / Credits
+Project ownership
+MADE BY
+Douglas Sanches
+Douglas Sanches is the creator, named author, and owner of Thunderbird MBOX Mover. The “Made by Douglas Sanches” credit appears in the application and this documentation.
+No third-party license terms are asserted by this README. Distribution and reuse terms should be set by the owner.
+© 2026 Douglas Sanches · Thunderbird MBOX Mover · Documentation v1.9.1Works offline · No external fonts, scripts, or services required
+Documentación / v1.9.1 · Documentación actual
+Thunderbird
+MBOX Mover
+Una herramienta local para archivar buzones
+Mueve los buzones IMAP descargados de Thunderbird a Carpetas locales sin duplicar grandes archivos MBOX en el mismo volumen. Selección interactiva de cuentas, progreso y recuperación de operaciones en Windows y Linux.
+Instrucciones Windows ↘Instrucciones Linux ↘
+Creado
+2 de noviembre de 2026
+Fecha de la versión
+14 de noviembre de 2026
+Versiones numeradas
+11 versiones · v1.0–v1.9.1
+Creador y propietario
+Douglas Sanches
+EN ESTA PÁGINA
+DescripciónRequisitosWindows 11LinuxCómo usarloSeguridad y límitesHistorialPropiedad
+Funciona sin conexión · Sin fuentes, scripts ni servicios externos
+01 / Comenzá acá
+Qué hace el programa
+Thunderbird MBOX Mover detecta perfiles de Thunderbird y sus cuentas IMAP, permite elegir qué procesar y mueve los archivos MBOX guardados localmente a las Carpetas locales de Thunderbird. Conserva las subcarpetas y crea marcadores vacíos cuando hacen falta.
+01Detección automática
+Busca perfiles estándar y ubicaciones Snap/Flatpak compatibles en Linux, y muestra las opciones encontradas.
+02Vos elegís
+Elegís el perfil y la cuenta IMAP. La simulación permite revisar qué pasaría antes de mover nada.
+03Sin copiar todo
+Usa cambios de nombre dentro del mismo volumen para evitar duplicar otros 26 GB o más.
+04Progreso y recuperación
+Muestra el progreso, la cantidad de buzones y un registro para recuperar operaciones interrumpidas.
+02 / System
+Requisitos
+Windows 11 con Windows PowerShell y el lanzador .cmd incluido; no necesita Python.
+Linux con Bash, Python 3 (biblioteca estándar) y terminal interactiva de al menos 68 × 20.
+Thunderbird debe estar completamente cerrado durante movimientos y recuperaciones. Los mensajes de la cuenta deben estar descargados para uso sin conexión.
+Origen y destino deben estar en el mismo sistema de archivos o volumen. La herramienta no copia datos entre volúmenes.
+03 / Windows
+Ejecutar en Windows 11
+01
+Extraé la carpeta Windows del ZIP v1.9.1. Mantené juntos START_Windows.cmd y Thunderbird_MBOX_Mover_Windows.ps1.
+02
+Cerrá Thunderbird completamente.
+03
+Hacé doble clic en START_Windows.cmd. Normalmente no requiere privilegios de administrador.
+04
+Elegí un perfil detectado y después la cuenta IMAP que querés procesar.
+05
+Probá primero [2] Dry run; después [3] Move para confirmar esa cuenta.
+Si existe un registro pendiente de una versión anterior, usá [4] Recovery antes de iniciar otro movimiento. La v1.9.1 es compatible con registros interrumpidos de Windows v1.8.
+04 / Linux
+Ejecutar en Linux
+Extraé la carpeta Linux del ZIP, abrí una terminal allí y ejecutá:
+bash
+chmod +x Thunderbird_MBOX_Mover_Linux_v1.9.1.sh
+./Thunderbird_MBOX_Mover_Linux_v1.9.1.sh
+01
+Cerrá Thunderbird completamente.
+02
+Elegí tu perfil de Thunderbird entre los detectados automáticamente.
+03
+Revisá las cuentas IMAP y elegí cuál querés simular o mover.
+La versión Linux admite perfiles comunes de Thunderbird, Snap, Flatpak y rutas portátiles habituales. La búsqueda es automática; la elección es tuya.
+05 / Interface
+Menú principal
+Las dos ediciones ofrecen estas funciones principales. El texto del menú puede variar levemente según el sistema.
+[1]
+Inventario
+Lista cuentas, archivos MBOX y carpetas sin modificar nada.
+[2]
+Simulación
+Elegí una cuenta y revisá el resultado previsto; no se mueve nada.
+[3]
+Mover
+Elegí una cuenta y confirmá el movimiento a Carpetas locales.
+[4]
+Recuperación
+Inspecciona y recupera una operación pendiente o interrumpida.
+[5]
+Cambiar perfil
+Selecciona otro perfil de Thunderbird detectado.
+[0]
+Salir
+Cierra la aplicación.
+06 / Data integrity
+Seguridad y limitaciones
+⚠ Leé esto antes de mover correos corporativos
+Esta herramienta mueve archivos; no crea una copia de seguridad independiente. Verificá los mensajes y adjuntos en Thunderbird sin conexión antes de reconectar la cuenta IMAP anterior. No elimines los registros de recuperación.
+Caché sin conexión ≠ buzón completo
+La herramienta mueve datos MBOX que ya están en disco. No descarga del servidor IMAP, no comprueba que esté completo ni borra mensajes remotos. Al reconectar, pueden descargarse nuevamente.
+Los .msf son índices
+Una carpeta con solo índice no contiene mensajes MBOX locales. Se pueden crear marcadores vacíos, pero no recuperar correos inexistentes en disco.
+Carpetas y subcarpetas
+Si falta un MBOX padre, puede crearse un archivo vacío para mostrar bien las subcarpetas. Es un marcador estructural, no un archivo con mensajes.
+Errores y restauración
+Si el movimiento falla, revisá el resultado y usá Recovery. No elimines ni modifiques manualmente .tb-mbox-mover-journals.
+Comprobación v1.9.1 — Se verifica que el MBOX exista realmente antes de mostrar INDEX ONLY, incluso cuando hay diferencias de mayúsculas o Unicode. Un archivo .msf aislado no recupera mensajes sin descargar.
+Validación por sistema — Linux v1.9.1 se probó con perfiles simulados de Thunderbird. Windows v1.9 fue probado por el propietario, pero el nuevo inventario de Windows v1.9.1 todavía no fue validado en Windows 11. En ambos casos, hay que verificar cada buzón corporativo después del movimiento.
+07 / Changelog
+Historial de desarrollo
+Se crearon once versiones numeradas, desde v1.0 hasta v1.9.1, entre el 2 y el 14 de noviembre de 2026. Algunas versiones se publicaron solo para un sistema operativo. Este resumen indica cambios principales, no certificaciones de compatibilidad.
+v1.0
+Concepto inicial para Linux/Windows con menú y movimiento de buzones.
+v1.1
+Detección de cuentas y carpetas; inventario ampliado.
+v1.2
+Ajustes al inicio y a la selección de perfiles.
+v1.3
+Mejoras en detección de perfiles y selección interactiva.
+v1.4
+Correcciones Linux para bloqueo de Thunderbird y simulación.
+v1.5
+Árboles de carpetas Gmail, MBOX padres ausentes y carpetas solo con índice.
+v1.6
+Selección de cuenta primero en Windows y errores aislados por cuenta.
+v1.7
+Movimiento directo mediante cambio de nombre y menos lecturas innecesarias.
+v1.8
+Marcadores para carpetas vacías, Trash sin índice y mejoras de recuperación.
+v1.9
+Correcciones del registro de Windows y de restauración; paquete Linux equivalente.
+v1.9.1
+Segunda comprobación de los MBOX antes de indicar INDEX ONLY, sin sobrescribir archivos existentes, en Windows y Linux.
+08 / Credits
+Propiedad del proyecto
+MADE BY
+Douglas Sanches
+Douglas Sanches es el creador, autor y propietario de Thunderbird MBOX Mover. El crédito “Made by Douglas Sanches” figura en la aplicación y esta documentación.
+Este README no establece condiciones de licencia de terceros. El propietario debe definir las condiciones de distribución y reutilización.
+© 2026 Douglas Sanches · Thunderbird MBOX Mover · Documentación v1.9.1Funciona sin conexión · Sin fuentes, scripts ni servicios externos
+Documentação / v1.9.1 · Documentação atual
+Thunderbird
+MBOX Mover
+Uma ferramenta local para arquivar caixas de e-mail
+Move caixas IMAP já baixadas no Thunderbird para Pastas Locais sem duplicar arquivos MBOX grandes na mesma unidade. Seleção interativa de contas, acompanhamento do progresso e recuperação no Windows e no Linux.
+Instruções Windows ↘Instruções Linux ↘
+Criado em
+2 de novembro de 2026
+Lançamento atual
+14 de novembro de 2026
+Versões numeradas
+11 versões · v1.0–v1.9.1
+Criador e proprietário
+Douglas Sanches
+NESTA PÁGINA
+Visão geralRequisitosWindows 11LinuxComo usarSegurança e limitesHistóricoAutoria
+Funciona offline · Sem fontes, scripts ou serviços externos
+01 / Comece por aqui
+O que o programa faz
+O Thunderbird MBOX Mover encontra os perfis do Thunderbird e suas contas IMAP, permite escolher o que processar e move os arquivos MBOX armazenados localmente para as Pastas Locais do Thunderbird. Ele preserva as subpastas e cria arquivos-pai vazios quando necessário.
+01Identificação automática
+Procura perfis padrão e locais compatíveis com Snap/Flatpak no Linux, exibindo as opções encontradas.
+02Você escolhe
+Você seleciona o perfil e a conta IMAP. A simulação mostra o que vai acontecer antes de mover qualquer coisa.
+03Sem duplicar tudo
+Usa renomeação dentro da mesma unidade para evitar copiar mais 26 GB ou qualquer outro volume grande.
+04Progresso e recuperação
+Mostra quantidade de MBOX, andamento e um diário de transação para recuperar operações interrompidas.
+02 / System
+Requisitos
+Windows 11 com Windows PowerShell e o inicializador .cmd incluído; não precisa de Python.
+Linux com Bash, Python 3 (biblioteca padrão) e terminal interativo de pelo menos 68 × 20.
+O Thunderbird deve estar totalmente fechado durante movimentações e recuperações. As mensagens da conta devem estar baixadas para uso offline.
+Origem e destino precisam estar na mesma unidade / sistema de arquivos. O utilitário não copia dados entre unidades.
+03 / Windows
+Executar no Windows 11
+01
+Extraia a pasta Windows do ZIP v1.9.1. Mantenha START_Windows.cmd e Thunderbird_MBOX_Mover_Windows.ps1 juntos.
+02
+Feche completamente o Thunderbird.
+03
+Dê dois cliques em START_Windows.cmd. Normalmente não é necessário executar como administrador.
+04
+Selecione um dos perfis identificados e, depois, a conta IMAP que deseja processar.
+05
+Faça primeiro [2] Dry run e depois [3] Move para confirmar a conta escolhida.
+Se existir um diário de uma operação antiga pendente, use [4] Recovery antes de iniciar outra movimentação. A v1.9.1 reconhece diários interrompidos da versão Windows v1.8.
+04 / Linux
+Executar no Linux
+Extraia a pasta Linux do ZIP, abra um terminal nela e execute:
+bash
+chmod +x Thunderbird_MBOX_Mover_Linux_v1.9.1.sh
+./Thunderbird_MBOX_Mover_Linux_v1.9.1.sh
+01
+Feche completamente o Thunderbird.
+02
+Selecione seu perfil entre os perfis encontrados automaticamente.
+03
+Confira as contas IMAP e escolha qual deseja simular ou mover.
+A edição Linux identifica perfis comuns do Thunderbird, Snap, Flatpak e alguns locais portáteis. A busca é automática, mas quem escolhe o perfil é você.
+05 / Interface
+Menu principal
+As duas versões oferecem essas funções principais. A descrição exata do menu pode variar um pouco conforme o sistema.
+[1]
+Inventário
+Lista contas, arquivos MBOX e pastas identificadas, sem alterar nada.
+[2]
+Simulação
+Escolhe uma conta e mostra o resultado previsto; nada é movido.
+[3]
+Mover
+Escolhe uma conta e confirma a movimentação para Pastas Locais.
+[4]
+Recuperação
+Verifica e recupera uma operação pendente ou interrompida.
+[5]
+Trocar perfil
+Seleciona outro perfil do Thunderbird identificado.
+[0]
+Sair
+Encerra o aplicativo.
+06 / Data integrity
+Segurança e limitações
+⚠ Leia antes de mover e-mails corporativos
+Este utilitário move arquivos, mas não cria uma segunda cópia de backup. Confira mensagens e anexos com o Thunderbird offline antes de reconectar a conta IMAP antiga. Não exclua os diários de recuperação.
+Cache offline ≠ caixa completa no servidor
+O programa move MBOX já existentes no disco. Não baixa mensagens do IMAP, não verifica se o servidor foi inteiramente sincronizado e não exclui mensagens remotas. Ao reconectar, elas podem ser baixadas de novo.
+Arquivos .msf são índices
+Uma pasta que contém só o índice não possui conteúdo MBOX disponível localmente. É possível criar marcadores vazios, mas não recriar mensagens que não estão no disco.
+Estrutura das subpastas
+Se faltar um MBOX pai, o programa pode criar um arquivo vazio para o Thunderbird mostrar corretamente a hierarquia. Isso preserva a estrutura, não o conteúdo de e-mails ausentes.
+Falhas e restauração
+Se a movimentação falhar, verifique o resultado e use Recovery. Não apague nem edite manualmente o diretório .tb-mbox-mover-journals.
+Verificação v1.9.1 — O aplicativo reconfirma a existência do MBOX antes de mostrar INDEX ONLY, inclusive diante de diferenças de maiúsculas e Unicode. Um .msf isolado continua sem recuperar mensagens não baixadas.
+Validação por plataforma — A versão Linux v1.9.1 foi testada com perfis simulados do Thunderbird. A versão Windows v1.9 foi testada pelo proprietário, mas as alterações de inventário da Windows v1.9.1 ainda não foram validadas no Windows 11. Isso não elimina a necessidade de conferir cada caixa corporativa depois da movimentação.
+07 / Changelog
+Histórico de desenvolvimento
+Foram criadas 11 versões numeradas, de v1.0 até v1.9.1, entre 2 e 14 de novembro de 2026. Algumas versões foram específicas de um sistema operacional. A lista resume os principais ajustes, não certificações individuais de compatibilidade.
+v1.0
+Primeiro conceito para Linux/Windows, menu e movimentação de caixas.
+v1.1
+Identificação de contas e pastas, com inventário ampliado.
+v1.2
+Ajustes na abertura e escolha de perfis.
+v1.3
+Melhorias na descoberta de perfis e na seleção interativa.
+v1.4
+Correções no Linux para detecção do bloqueio do Thunderbird e simulação.
+v1.5
+Tratamento de pastas Gmail, arquivos-pai ausentes e índices isolados.
+v1.6
+Seleção prévia de contas no Windows e tratamento de erros por conta.
+v1.7
+Movimentação direta por renomeação e menos leituras desnecessárias.
+v1.8
+Marcadores para pastas vazias, Trash sem índice e melhorias na recuperação.
+v1.9
+Correções do diário e da restauração no Windows; pacote Linux equivalente.
+v1.9.1
+Nova verificação da existência dos MBOX antes do aviso INDEX ONLY e proteção contra marcadores vazios sobre arquivos existentes, no Windows e Linux.
+08 / Credits
+Autoria e propriedade
+MADE BY
+Douglas Sanches
+Douglas Sanches é o criador, autor identificado e proprietário do Thunderbird MBOX Mover. O crédito “Made by Douglas Sanches” aparece no programa e nesta documentação.
+Este README não define termos de licença de terceiros. As condições de distribuição e reutilização devem ser estabelecidas pelo proprietário.
+© 2026 Douglas Sanches · Thunderbird MBOX Mover · Documentação v1.9.1Funciona offline · Sem fontes, scripts ou serviços externos

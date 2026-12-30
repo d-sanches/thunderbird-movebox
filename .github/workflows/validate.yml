@@ -1,0 +1,30 @@
+name: Validate scripts
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  linux-syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate Bash and embedded Python syntax
+        run: python3 tools/validate.py
+
+  windows-syntax:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Parse PowerShell script without executing it
+        shell: pwsh
+        run: |
+          $tokens = $null
+          $errors = $null
+          $scriptFile = (Resolve-Path 'windows/Thunderbird_MBOX_Mover_Windows.ps1').Path
+          [void][System.Management.Automation.Language.Parser]::ParseFile($scriptFile, [ref]$tokens, [ref]$errors)
+          if ($errors.Count -gt 0) {
+            $errors | Format-List | Out-String | Write-Host
+            exit 1
+          }
+          Write-Host 'PowerShell syntax OK.'

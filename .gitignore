@@ -1,0 +1,29 @@
+# Python temporary files
+__pycache__/
+*.pyc
+.venv/
+
+# Local test profiles and Thunderbird data (never commit these)
+*.mbox
+*.msf
+*.eml
+*.pst
+*.ost
+prefs.js
+profiles.ini
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+.tb-mbox-mover-journals/
+*.log
+*.csv
+
+# Local release build output
+/dist/
+*.zip
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
