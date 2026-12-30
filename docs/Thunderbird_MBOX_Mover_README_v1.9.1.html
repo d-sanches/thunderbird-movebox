@@ -1,385 +1,76 @@
-Thunderbird MBOX Mover v1.9.1 · Documentation
-THUNDERBIRD MBOX MOVER
-MADE BY DOUGLAS SANCHES
-EnglishEspañolPortuguês (BR)
-Documentation / v1.9.1 · Current documentation
-Thunderbird
-MBOX Mover
-A local-first mailbox archive utility
-Move downloaded Thunderbird IMAP mailboxes into Local Folders without duplicating large MBOX files on the same volume. Interactive account selection, progress monitoring, and transaction recovery for Windows and Linux.
-Windows instructions ↘Linux instructions ↘
-Created
-November 2, 2026
-Release date
-November 14, 2026
-Numbered versions
-11 releases · v1.0–v1.9.1
-Creator & owner
-Douglas Sanches
-ON THIS PAGE
-OverviewRequirementsWindows 11LinuxUsing the appSafety & limitationsVersion historyOwnership
-Works offline · No external fonts, scripts, or services required
-01 / Start here
-What this program does
-Thunderbird MBOX Mover finds Thunderbird profiles and their IMAP accounts, lets the user choose what to process, and relocates locally stored MBOX files into Thunderbird Local Folders. It keeps the folder hierarchy and creates empty parent markers when needed.
-01Automatic discovery
-Scans standard profiles plus supported Linux Snap/Flatpak locations, then shows available choices.
-02You stay in control
-Choose the profile and the IMAP account. A dry run shows what would happen before the real move.
-03No bulk copying
-Uses same-volume filesystem renames, avoiding another full 26+ GB copy.
-04Progress & recovery
-Reports mailbox count and progress, with a transaction journal for interrupted operations.
-02 / System
-Requirements
-Windows 11 with Windows PowerShell and the included .cmd launcher; no Python required.
-Linux with Bash, Python 3 (standard library), and an interactive terminal at least 68 × 20.
-Thunderbird must be completely closed during moves and recovery. The selected account should have its messages fully downloaded for offline use.
-Source and destination must be on the same filesystem / volume. The utility does not perform a cross-volume data copy.
-03 / Windows
-Run on Windows 11
-01
-Extract the Windows folder from the v1.9.1 ZIP. Keep START_Windows.cmd and Thunderbird_MBOX_Mover_Windows.ps1 together.
-02
-Close Thunderbird completely.
-03
-Double-click START_Windows.cmd. No administrator privileges are normally required.
-04
-Select a discovered profile, then select the IMAP account you want to process.
-05
-Use [2] Dry run first; then [3] Move to confirm the chosen account.
-If an older operation left a journal, use [4] Recovery before starting another move. Version 1.9 includes compatibility with interrupted Windows v1.8 journals.
-04 / Linux
-Run on Linux
-Extract the Linux folder from the ZIP, open a terminal in that folder, then run:
-bash
-chmod +x Thunderbird_MBOX_Mover_Linux_v1.9.1.sh
-./Thunderbird_MBOX_Mover_Linux_v1.9.1.sh
-01
-Close Thunderbird completely.
-02
-Choose your Thunderbird profile from the automatically discovered list.
-03
-Review the IMAP accounts and choose which one to simulate or move.
-The Linux variant supports regular Thunderbird profiles, Snap, Flatpak, and common portable locations. Profile discovery is automatic; selection is yours.
-05 / Interface
-Main menu
-Both editions use these same core actions. Menu wording may differ slightly between platforms.
-[1]
-Inventory
-List accounts, mailbox files, and detected folders without changes.
-[2]
-Dry run
-Choose an account and preview the operation; nothing moves.
-[3]
-Move
-Choose an account and confirm relocation to Local Folders.
-[4]
-Recovery
-Inspect and recover a pending or interrupted transaction.
-[5]
-Change profile
-Choose a different discovered Thunderbird profile.
-[0]
-Exit
-Close the application.
-06 / Data integrity
-Safety & limitations
-⚠ Read this before moving corporate email
-This utility performs a move, not an independent backup. Verify archived messages and attachments with Thunderbird offline before reconnecting the old IMAP account. Do not delete recovery journals.
-Offline cache ≠ full server mailbox
-The app relocates MBOX data already on disk. It does not download mail from IMAP, verify server completeness, or remove messages from the server. Reconnection may download them again.
-.msf files are indexes
-An index-only folder contains no locally available MBOX message content. The app can create empty folder markers, but it cannot invent missing emails.
-Partial folder structures
-A missing parent MBOX can be represented by an empty file so nested folders display properly. This is a structural placeholder, not a message archive.
-Errors and rollback
-If a move fails, inspect the result and use Recovery. Do not delete or manually edit the .tb-mbox-mover-journals directory.
-Verification note v1.9.1 — The tool checks whether an MBOX actually exists before showing INDEX ONLY, including case/Unicode mismatches. An .msf by itself still cannot recover mail that was never downloaded.
-Platform validation — Linux v1.9.1 was checked against simulated Thunderbird profiles. Windows v1.9 was tested successfully by the project owner; the new Windows v1.9.1 inventory changes have not yet been validated on Windows 11. Neither is a substitute for verification of each corporate mailbox after movement.
-07 / Changelog
-Development history
-Eleven numbered releases from v1.0 through v1.9.1 were produced between November 2 and November 14, 2026. Some iterations targeted only one operating system. The items below summarize major changes, not independent compatibility certifications.
-v1.0
-Initial Linux/Windows terminal application concept, menu and mailbox movement.
-v1.1
-Account and folder discovery, expanded inventory.
-v1.2
-Startup and profile-selection flow adjustments.
-v1.3
-Profile discovery refinements and interactive selection.
-v1.4
-Linux Thunderbird lock detection and dry-run flow fixes.
-v1.5
-Gmail-style folder trees, missing parent markers and index-only folder handling.
-v1.6
-Windows account-first selection and per-account error handling.
-v1.7
-Safer direct rename of existing MBOX files; fewer unnecessary content reads.
-v1.8
-Empty-folder markers and unindexed Trash handling; move/recovery refinements.
-v1.9
-Windows journal-writing and rollback compatibility fixes; corresponding Linux package.
-v1.9.1
-Recheck MBOX existence before reporting INDEX ONLY; protect existing files from empty placeholders on Windows and Linux.
-08 / Credits
-Project ownership
-MADE BY
-Douglas Sanches
-Douglas Sanches is the creator, named author, and owner of Thunderbird MBOX Mover. The “Made by Douglas Sanches” credit appears in the application and this documentation.
-No third-party license terms are asserted by this README. Distribution and reuse terms should be set by the owner.
-© 2026 Douglas Sanches · Thunderbird MBOX Mover · Documentation v1.9.1Works offline · No external fonts, scripts, or services required
-Documentación / v1.9.1 · Documentación actual
-Thunderbird
-MBOX Mover
-Una herramienta local para archivar buzones
-Mueve los buzones IMAP descargados de Thunderbird a Carpetas locales sin duplicar grandes archivos MBOX en el mismo volumen. Selección interactiva de cuentas, progreso y recuperación de operaciones en Windows y Linux.
-Instrucciones Windows ↘Instrucciones Linux ↘
-Creado
-2 de noviembre de 2026
-Fecha de la versión
-14 de noviembre de 2026
-Versiones numeradas
-11 versiones · v1.0–v1.9.1
-Creador y propietario
-Douglas Sanches
-EN ESTA PÁGINA
-DescripciónRequisitosWindows 11LinuxCómo usarloSeguridad y límitesHistorialPropiedad
-Funciona sin conexión · Sin fuentes, scripts ni servicios externos
-01 / Comenzá acá
-Qué hace el programa
-Thunderbird MBOX Mover detecta perfiles de Thunderbird y sus cuentas IMAP, permite elegir qué procesar y mueve los archivos MBOX guardados localmente a las Carpetas locales de Thunderbird. Conserva las subcarpetas y crea marcadores vacíos cuando hacen falta.
-01Detección automática
-Busca perfiles estándar y ubicaciones Snap/Flatpak compatibles en Linux, y muestra las opciones encontradas.
-02Vos elegís
-Elegís el perfil y la cuenta IMAP. La simulación permite revisar qué pasaría antes de mover nada.
-03Sin copiar todo
-Usa cambios de nombre dentro del mismo volumen para evitar duplicar otros 26 GB o más.
-04Progreso y recuperación
-Muestra el progreso, la cantidad de buzones y un registro para recuperar operaciones interrumpidas.
-02 / System
-Requisitos
-Windows 11 con Windows PowerShell y el lanzador .cmd incluido; no necesita Python.
-Linux con Bash, Python 3 (biblioteca estándar) y terminal interactiva de al menos 68 × 20.
-Thunderbird debe estar completamente cerrado durante movimientos y recuperaciones. Los mensajes de la cuenta deben estar descargados para uso sin conexión.
-Origen y destino deben estar en el mismo sistema de archivos o volumen. La herramienta no copia datos entre volúmenes.
-03 / Windows
-Ejecutar en Windows 11
-01
-Extraé la carpeta Windows del ZIP v1.9.1. Mantené juntos START_Windows.cmd y Thunderbird_MBOX_Mover_Windows.ps1.
-02
-Cerrá Thunderbird completamente.
-03
-Hacé doble clic en START_Windows.cmd. Normalmente no requiere privilegios de administrador.
-04
-Elegí un perfil detectado y después la cuenta IMAP que querés procesar.
-05
-Probá primero [2] Dry run; después [3] Move para confirmar esa cuenta.
-Si existe un registro pendiente de una versión anterior, usá [4] Recovery antes de iniciar otro movimiento. La v1.9.1 es compatible con registros interrumpidos de Windows v1.8.
-04 / Linux
-Ejecutar en Linux
-Extraé la carpeta Linux del ZIP, abrí una terminal allí y ejecutá:
-bash
-chmod +x Thunderbird_MBOX_Mover_Linux_v1.9.1.sh
-./Thunderbird_MBOX_Mover_Linux_v1.9.1.sh
-01
-Cerrá Thunderbird completamente.
-02
-Elegí tu perfil de Thunderbird entre los detectados automáticamente.
-03
-Revisá las cuentas IMAP y elegí cuál querés simular o mover.
-La versión Linux admite perfiles comunes de Thunderbird, Snap, Flatpak y rutas portátiles habituales. La búsqueda es automática; la elección es tuya.
-05 / Interface
-Menú principal
-Las dos ediciones ofrecen estas funciones principales. El texto del menú puede variar levemente según el sistema.
-[1]
-Inventario
-Lista cuentas, archivos MBOX y carpetas sin modificar nada.
-[2]
-Simulación
-Elegí una cuenta y revisá el resultado previsto; no se mueve nada.
-[3]
-Mover
-Elegí una cuenta y confirmá el movimiento a Carpetas locales.
-[4]
-Recuperación
-Inspecciona y recupera una operación pendiente o interrumpida.
-[5]
-Cambiar perfil
-Selecciona otro perfil de Thunderbird detectado.
-[0]
-Salir
-Cierra la aplicación.
-06 / Data integrity
-Seguridad y limitaciones
-⚠ Leé esto antes de mover correos corporativos
-Esta herramienta mueve archivos; no crea una copia de seguridad independiente. Verificá los mensajes y adjuntos en Thunderbird sin conexión antes de reconectar la cuenta IMAP anterior. No elimines los registros de recuperación.
-Caché sin conexión ≠ buzón completo
-La herramienta mueve datos MBOX que ya están en disco. No descarga del servidor IMAP, no comprueba que esté completo ni borra mensajes remotos. Al reconectar, pueden descargarse nuevamente.
-Los .msf son índices
-Una carpeta con solo índice no contiene mensajes MBOX locales. Se pueden crear marcadores vacíos, pero no recuperar correos inexistentes en disco.
-Carpetas y subcarpetas
-Si falta un MBOX padre, puede crearse un archivo vacío para mostrar bien las subcarpetas. Es un marcador estructural, no un archivo con mensajes.
-Errores y restauración
-Si el movimiento falla, revisá el resultado y usá Recovery. No elimines ni modifiques manualmente .tb-mbox-mover-journals.
-Comprobación v1.9.1 — Se verifica que el MBOX exista realmente antes de mostrar INDEX ONLY, incluso cuando hay diferencias de mayúsculas o Unicode. Un archivo .msf aislado no recupera mensajes sin descargar.
-Validación por sistema — Linux v1.9.1 se probó con perfiles simulados de Thunderbird. Windows v1.9 fue probado por el propietario, pero el nuevo inventario de Windows v1.9.1 todavía no fue validado en Windows 11. En ambos casos, hay que verificar cada buzón corporativo después del movimiento.
-07 / Changelog
-Historial de desarrollo
-Se crearon once versiones numeradas, desde v1.0 hasta v1.9.1, entre el 2 y el 14 de noviembre de 2026. Algunas versiones se publicaron solo para un sistema operativo. Este resumen indica cambios principales, no certificaciones de compatibilidad.
-v1.0
-Concepto inicial para Linux/Windows con menú y movimiento de buzones.
-v1.1
-Detección de cuentas y carpetas; inventario ampliado.
-v1.2
-Ajustes al inicio y a la selección de perfiles.
-v1.3
-Mejoras en detección de perfiles y selección interactiva.
-v1.4
-Correcciones Linux para bloqueo de Thunderbird y simulación.
-v1.5
-Árboles de carpetas Gmail, MBOX padres ausentes y carpetas solo con índice.
-v1.6
-Selección de cuenta primero en Windows y errores aislados por cuenta.
-v1.7
-Movimiento directo mediante cambio de nombre y menos lecturas innecesarias.
-v1.8
-Marcadores para carpetas vacías, Trash sin índice y mejoras de recuperación.
-v1.9
-Correcciones del registro de Windows y de restauración; paquete Linux equivalente.
-v1.9.1
-Segunda comprobación de los MBOX antes de indicar INDEX ONLY, sin sobrescribir archivos existentes, en Windows y Linux.
-08 / Credits
-Propiedad del proyecto
-MADE BY
-Douglas Sanches
-Douglas Sanches es el creador, autor y propietario de Thunderbird MBOX Mover. El crédito “Made by Douglas Sanches” figura en la aplicación y esta documentación.
-Este README no establece condiciones de licencia de terceros. El propietario debe definir las condiciones de distribución y reutilización.
-© 2026 Douglas Sanches · Thunderbird MBOX Mover · Documentación v1.9.1Funciona sin conexión · Sin fuentes, scripts ni servicios externos
-Documentação / v1.9.1 · Documentação atual
-Thunderbird
-MBOX Mover
-Uma ferramenta local para arquivar caixas de e-mail
-Move caixas IMAP já baixadas no Thunderbird para Pastas Locais sem duplicar arquivos MBOX grandes na mesma unidade. Seleção interativa de contas, acompanhamento do progresso e recuperação no Windows e no Linux.
-Instruções Windows ↘Instruções Linux ↘
-Criado em
-2 de novembro de 2026
-Lançamento atual
-14 de novembro de 2026
-Versões numeradas
-11 versões · v1.0–v1.9.1
-Criador e proprietário
-Douglas Sanches
-NESTA PÁGINA
-Visão geralRequisitosWindows 11LinuxComo usarSegurança e limitesHistóricoAutoria
-Funciona offline · Sem fontes, scripts ou serviços externos
-01 / Comece por aqui
-O que o programa faz
-O Thunderbird MBOX Mover encontra os perfis do Thunderbird e suas contas IMAP, permite escolher o que processar e move os arquivos MBOX armazenados localmente para as Pastas Locais do Thunderbird. Ele preserva as subpastas e cria arquivos-pai vazios quando necessário.
-01Identificação automática
-Procura perfis padrão e locais compatíveis com Snap/Flatpak no Linux, exibindo as opções encontradas.
-02Você escolhe
-Você seleciona o perfil e a conta IMAP. A simulação mostra o que vai acontecer antes de mover qualquer coisa.
-03Sem duplicar tudo
-Usa renomeação dentro da mesma unidade para evitar copiar mais 26 GB ou qualquer outro volume grande.
-04Progresso e recuperação
-Mostra quantidade de MBOX, andamento e um diário de transação para recuperar operações interrompidas.
-02 / System
-Requisitos
-Windows 11 com Windows PowerShell e o inicializador .cmd incluído; não precisa de Python.
-Linux com Bash, Python 3 (biblioteca padrão) e terminal interativo de pelo menos 68 × 20.
-O Thunderbird deve estar totalmente fechado durante movimentações e recuperações. As mensagens da conta devem estar baixadas para uso offline.
-Origem e destino precisam estar na mesma unidade / sistema de arquivos. O utilitário não copia dados entre unidades.
-03 / Windows
-Executar no Windows 11
-01
-Extraia a pasta Windows do ZIP v1.9.1. Mantenha START_Windows.cmd e Thunderbird_MBOX_Mover_Windows.ps1 juntos.
-02
-Feche completamente o Thunderbird.
-03
-Dê dois cliques em START_Windows.cmd. Normalmente não é necessário executar como administrador.
-04
-Selecione um dos perfis identificados e, depois, a conta IMAP que deseja processar.
-05
-Faça primeiro [2] Dry run e depois [3] Move para confirmar a conta escolhida.
-Se existir um diário de uma operação antiga pendente, use [4] Recovery antes de iniciar outra movimentação. A v1.9.1 reconhece diários interrompidos da versão Windows v1.8.
-04 / Linux
-Executar no Linux
-Extraia a pasta Linux do ZIP, abra um terminal nela e execute:
-bash
-chmod +x Thunderbird_MBOX_Mover_Linux_v1.9.1.sh
-./Thunderbird_MBOX_Mover_Linux_v1.9.1.sh
-01
-Feche completamente o Thunderbird.
-02
-Selecione seu perfil entre os perfis encontrados automaticamente.
-03
-Confira as contas IMAP e escolha qual deseja simular ou mover.
-A edição Linux identifica perfis comuns do Thunderbird, Snap, Flatpak e alguns locais portáteis. A busca é automática, mas quem escolhe o perfil é você.
-05 / Interface
-Menu principal
-As duas versões oferecem essas funções principais. A descrição exata do menu pode variar um pouco conforme o sistema.
-[1]
-Inventário
-Lista contas, arquivos MBOX e pastas identificadas, sem alterar nada.
-[2]
-Simulação
-Escolhe uma conta e mostra o resultado previsto; nada é movido.
-[3]
-Mover
-Escolhe uma conta e confirma a movimentação para Pastas Locais.
-[4]
-Recuperação
-Verifica e recupera uma operação pendente ou interrompida.
-[5]
-Trocar perfil
-Seleciona outro perfil do Thunderbird identificado.
-[0]
-Sair
-Encerra o aplicativo.
-06 / Data integrity
-Segurança e limitações
-⚠ Leia antes de mover e-mails corporativos
-Este utilitário move arquivos, mas não cria uma segunda cópia de backup. Confira mensagens e anexos com o Thunderbird offline antes de reconectar a conta IMAP antiga. Não exclua os diários de recuperação.
-Cache offline ≠ caixa completa no servidor
-O programa move MBOX já existentes no disco. Não baixa mensagens do IMAP, não verifica se o servidor foi inteiramente sincronizado e não exclui mensagens remotas. Ao reconectar, elas podem ser baixadas de novo.
-Arquivos .msf são índices
-Uma pasta que contém só o índice não possui conteúdo MBOX disponível localmente. É possível criar marcadores vazios, mas não recriar mensagens que não estão no disco.
-Estrutura das subpastas
-Se faltar um MBOX pai, o programa pode criar um arquivo vazio para o Thunderbird mostrar corretamente a hierarquia. Isso preserva a estrutura, não o conteúdo de e-mails ausentes.
-Falhas e restauração
-Se a movimentação falhar, verifique o resultado e use Recovery. Não apague nem edite manualmente o diretório .tb-mbox-mover-journals.
-Verificação v1.9.1 — O aplicativo reconfirma a existência do MBOX antes de mostrar INDEX ONLY, inclusive diante de diferenças de maiúsculas e Unicode. Um .msf isolado continua sem recuperar mensagens não baixadas.
-Validação por plataforma — A versão Linux v1.9.1 foi testada com perfis simulados do Thunderbird. A versão Windows v1.9 foi testada pelo proprietário, mas as alterações de inventário da Windows v1.9.1 ainda não foram validadas no Windows 11. Isso não elimina a necessidade de conferir cada caixa corporativa depois da movimentação.
-07 / Changelog
-Histórico de desenvolvimento
-Foram criadas 11 versões numeradas, de v1.0 até v1.9.1, entre 2 e 14 de novembro de 2026. Algumas versões foram específicas de um sistema operacional. A lista resume os principais ajustes, não certificações individuais de compatibilidade.
-v1.0
-Primeiro conceito para Linux/Windows, menu e movimentação de caixas.
-v1.1
-Identificação de contas e pastas, com inventário ampliado.
-v1.2
-Ajustes na abertura e escolha de perfis.
-v1.3
-Melhorias na descoberta de perfis e na seleção interativa.
-v1.4
-Correções no Linux para detecção do bloqueio do Thunderbird e simulação.
-v1.5
-Tratamento de pastas Gmail, arquivos-pai ausentes e índices isolados.
-v1.6
-Seleção prévia de contas no Windows e tratamento de erros por conta.
-v1.7
-Movimentação direta por renomeação e menos leituras desnecessárias.
-v1.8
-Marcadores para pastas vazias, Trash sem índice e melhorias na recuperação.
-v1.9
-Correções do diário e da restauração no Windows; pacote Linux equivalente.
-v1.9.1
-Nova verificação da existência dos MBOX antes do aviso INDEX ONLY e proteção contra marcadores vazios sobre arquivos existentes, no Windows e Linux.
-08 / Credits
-Autoria e propriedade
-MADE BY
-Douglas Sanches
-Douglas Sanches é o criador, autor identificado e proprietário do Thunderbird MBOX Mover. O crédito “Made by Douglas Sanches” aparece no programa e nesta documentação.
-Este README não define termos de licença de terceiros. As condições de distribuição e reutilização devem ser estabelecidas pelo proprietário.
-© 2026 Douglas Sanches · Thunderbird MBOX Mover · Documentação v1.9.1Funciona offline · Sem fontes, scripts ou serviços externos
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="dark light" />
+<meta name="author" content="Douglas Sanches" />
+<meta name="description" content="Official multilingual documentation for Thunderbird MBOX Mover v1.9.1. Created November 2, 2026. Made by Douglas Sanches." />
+<title>Thunderbird MBOX Mover v1.9.1 · Documentation</title>
+<style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#0b111b;color:#e7eff7;font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-size:15px;line-height:1.7}::selection{background:#58ddc6;color:#07231f}a{color:inherit}code,pre,kbd{font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}code{background:rgba(138,164,195,.11);border:1px solid rgba(138,164,195,.12);border-radius:5px;padding:.13em .34em;font-size:.92em;color:#a9f3e6}strong{color:#fafcff;font-weight:650}.shell{max-width:1196px;padding:0 32px;margin:auto}.top{height:75px;border-bottom:1px solid #1d2a3b;background:rgba(10,17,28,.92);backdrop-filter:blur(14px);position:sticky;top:0;z-index:50}.top-inner{height:100%;display:flex;align-items:center;justify-content:space-between;gap:16px}.identity{display:flex;align-items:center;gap:13px;min-width:0}.brandmark{width:37px;height:37px;display:grid;place-items:center;border-radius:11px;background:linear-gradient(135deg,#5ce2ca,#6d8ffb);color:#06131d;box-shadow:0 8px 28px #36bbab22}.brandtext{font-size:14px;line-height:1.3;font-weight:800;letter-spacing:.01em;white-space:nowrap}.brandsub{font-size:10px;color:#91a5bd;letter-spacing:.17em;font-weight:750}.langs{display:flex;align-items:center;gap:5px;padding:5px;background:#131f2e;border:1px solid #28374a;border-radius:12px;flex-shrink:0}.lang-btn{background:transparent;color:#b4c3d5;border:0;border-radius:8px;font-size:12px;font-weight:700;padding:8px 13px;cursor:pointer;transition:background .15s,color .15s;white-space:nowrap}.lang-btn:hover{color:white;background:#223245}.lang-btn[aria-pressed="true"]{background:#2b4d52;color:#affbea;box-shadow:inset 0 0 0 1px #3e7b75}.locale-panel[hidden]{display:none!important}.hero{position:relative;overflow:hidden;border-bottom:1px solid #1d2b3b;background:radial-gradient(circle at 85% -25%,#29535e66,transparent 38%),radial-gradient(circle at 15% 120%,#274a7560,transparent 45%),linear-gradient(125deg,#101b2a 0%,#0b1622 62%,#101824 100%)}.hero:before{content:"";position:absolute;inset:0;opacity:.35;pointer-events:none;background-image:linear-gradient(#3b728122 1px,transparent 1px),linear-gradient(90deg,#3b728122 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(to right,transparent 5%,black 85%)}.hero-inner{padding-top:76px;padding-bottom:65px;position:relative}.eyebrow{display:flex;align-items:center;gap:9px;color:#6fe5d0;font-size:11px;font-weight:820;letter-spacing:.17em;text-transform:uppercase}.pulse{width:8px;height:8px;border-radius:50%;background:#57dfc7;box-shadow:0 0 0 4px #57dfc722}.hero h1{font-size:clamp(38px,5.1vw,68px);line-height:1.07;letter-spacing:-.06em;margin:17px 0 12px;max-width:800px;font-weight:800}.hero h1 span{color:#68e0cc}.tagline{margin:0;font-size:20px;color:#c5f2eb;font-weight:600}.subtitle{max-width:760px;color:#9eb0c5;font-size:16px;line-height:1.8;margin:13px 0 28px}.jump{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:32px}.jump a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:13px;font-weight:730;padding:10px 15px;border:1px solid #3b5865;border-radius:9px;color:#d9f8f3;background:#172d38}.jump a:hover{border-color:#62dcca;background:#1c3b44}.jump a.secondary{background:#162334;border-color:#30415a;color:#cddbee}.meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.meta-item{background:rgba(11,18,29,.66);border:1px solid #2b3e4d;border-radius:12px;padding:15px 17px;min-height:84px}.meta-label{color:#849fb2;font-size:11px;text-transform:uppercase;letter-spacing:.13em;font-weight:760}.meta-value{color:#f1f7fa;font-size:15px;font-weight:760;margin-top:5px;line-height:1.3}.layout{display:grid;grid-template-columns:214px minmax(0,1fr);gap:58px;padding-top:52px;padding-bottom:60px}.side{align-self:start;position:sticky;top:102px}.side-head{color:#6b869d;font-size:10px;font-weight:800;letter-spacing:.19em;margin:0 0 14px 14px}.side a{display:block;text-decoration:none;color:#a0b2c8;padding:7px 13px;margin:2px 0;border-left:2px solid #263446;font-size:13px}.side a:hover,.side a:focus{color:#67e0cc;border-color:#67e0cc;background:#172734;border-radius:0 7px 7px 0}.side-note{margin:22px 0 0 13px;font-size:11px;line-height:1.7;color:#788da6}.main{min-width:0}.section{scroll-margin-top:106px;margin-bottom:59px}.secnumber{font-size:11px;letter-spacing:.15em;color:#5ce2ca;font-weight:850;text-transform:uppercase}.section h2{font-size:29px;line-height:1.2;letter-spacing:-.035em;margin:8px 0 14px}.section p{color:#abbed1;margin:0 0 20px}.feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:27px}.feature{border:1px solid #26374a;background:linear-gradient(145deg,#152030,#111b29);border-radius:13px;padding:19px 19px 16px}.feature-head{display:flex;align-items:center;gap:9px;font-size:15px;font-weight:760}.square{width:27px;height:27px;border-radius:8px;display:grid;place-items:center;background:#22464b;color:#8ff5e2;font-weight:850}.feature p{font-size:13px;color:#92a8bd;margin:10px 0 0;line-height:1.65}.req-list{display:grid;gap:12px;padding:0;margin:22px 0;list-style:none}.req-list li{position:relative;padding:13px 15px 13px 40px;border:1px solid #253548;border-radius:11px;background:#111b29;color:#b8c7da}.req-list li:before{content:"✓";font-size:14px;color:#76e5d4;position:absolute;left:16px;font-weight:900}.step{display:flex;gap:15px;margin:14px 0;align-items:start}.step-num{display:grid;place-items:center;flex:0 0 30px;height:30px;border:1px solid #3f7775;color:#8beadc;border-radius:10px;background:#183039;font:750 12px ui-monospace,monospace}.step p{margin:1px 0 0;color:#b6c8d6}.terminal{background:#070e17;border:1px solid #31445b;border-radius:13px;overflow:hidden;margin:24px 0 25px;box-shadow:0 18px 38px #02091333}.term-bar{height:37px;border-bottom:1px solid #223248;background:#142132;display:flex;align-items:center;gap:7px;padding:0 15px;color:#8eabc2;font-size:11px;font-weight:700}.term-dot{width:8px;height:8px;border-radius:50%;background:#ff7171}.term-dot:nth-child(2){background:#ffd076}.term-dot:nth-child(3){background:#68dcb6}.term-bar .cap{margin-left:7px}.terminal pre{padding:19px 20px;margin:0;overflow-x:auto;font-size:13px;line-height:1.8;color:#98efd8}.note{border-left:3px solid #4dcbbf;background:#152a34;border-radius:0 9px 9px 0;padding:15px 18px;margin:20px 0;color:#a9c9cb;font-size:13px;line-height:1.7}.note strong{color:#bdf9ea}.menu-table{border:1px solid #27374b;border-radius:13px;overflow:hidden;margin-top:22px}.menu-row{display:grid;grid-template-columns:60px minmax(120px,.67fr) 1.55fr;gap:14px;padding:13px 18px;align-items:center;border-bottom:1px solid #27374b}.menu-row:nth-child(even){background:#142031}.menu-row:last-child{border-bottom:0}.key{display:inline-block;text-align:center;padding:3px 8px;border-radius:6px;background:#22434a;border:1px solid #397873;color:#94eedf;font-size:12px;font-family:ui-monospace,monospace;font-weight:700}.menu-row b{color:#e7f2f8;font-size:13px}.menu-row div:last-child{font-size:12px;line-height:1.55;color:#a2b5c8}.warning{border:1px solid #715b34;background:linear-gradient(135deg,#2c241c,#201e20);border-radius:13px;padding:21px 23px;margin:22px 0 24px}.warning h3{color:#ffdb9b;font-size:16px;margin:0 0 8px}.warning p{color:#dbbea1;margin:0}.safety-grid{display:grid;gap:11px}.safe{background:#121e2c;border:1px solid #26384d;border-radius:12px;padding:17px 20px}.safe h3{font-size:14px;color:#eff4fa;margin:0 0 6px}.safe p{font-size:13px;margin:0}.history-table{display:grid;gap:0;border:1px solid #28394d;border-radius:14px;overflow:hidden;margin-top:23px}.history-row{display:grid;grid-template-columns:78px 1fr;gap:16px;padding:11px 17px;border-bottom:1px solid #223348;background:#121d2b;align-items:start}.history-row:nth-child(even){background:#152233}.history-row:last-child{border-bottom:none}.version-label{font:750 13px ui-monospace,monospace;color:#78e6d1}.history-row div:last-child{font-size:13px;color:#b8c9d8}.owner-card{background:linear-gradient(120deg,#19323a,#152638 70%);border:1px solid #3b666a;border-radius:15px;padding:25px}.owner-card .by{font-size:11px;color:#7fe4d1;letter-spacing:.18em;font-weight:800}.owner-card h3{font-size:24px;margin:6px 0 10px;letter-spacing:-.035em}.owner-card p{font-size:14px;margin-bottom:10px}.owner-card small{display:block;color:#8ea6b7;font-size:12px}.footer{border-top:1px solid #1d2c3c;padding:30px 0;color:#8297ad;font-size:12px}.footer .shell{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}.hint{font-size:12px;color:#7e97ac}.hint a{color:#8ae4d4}a:focus-visible,button:focus-visible{outline:3px solid #6fe2cd;outline-offset:3px}@media(max-width:860px){.layout{grid-template-columns:1fr;gap:22px}.side{position:static;display:none}.hero-inner{padding:50px 0}.meta{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:590px){.shell{padding:0 18px}.top{height:auto;min-height:72px}.top-inner{padding:13px 0;align-items:start;flex-direction:column;gap:12px}.brandtext{font-size:13px}.langs{width:100%;justify-content:space-between}.lang-btn{flex:1;padding:7px 6px}.hero h1{font-size:39px}.meta{grid-template-columns:1fr 1fr}.meta-item{padding:12px;min-height:80px}.meta-value{font-size:13px}.feature-grid{grid-template-columns:1fr}.menu-row{grid-template-columns:47px 1fr;gap:8px}.menu-row div:last-child{grid-column:2}.layout{padding-top:36px}.section{margin-bottom:45px}.section h2{font-size:25px}.subtitle{font-size:15px}.history-row{grid-template-columns:55px 1fr}}@media print{body{background:#fff;color:#111;font-size:12px}.top{display:none}.hero{background:none;border-color:#aaa}.hero-inner{padding:18px 0}.hero h1,.hero h1 span,.tagline{color:#111}.subtitle,.section p,.feature p,.menu-row div:last-child,.history-row div:last-child{color:#333}.meta-item,.feature,.req-list li,.safe,.owner-card,.warning,.menu-table,.history-table,.history-row,.menu-row{background:white;color:#111;border-color:#aaa}.meta-label,.meta-value,.feature-head,.safe h3,.owner-card h3,.warning h3{color:#111}.layout{display:block;padding-top:20px}.side{display:none}.section{break-inside:avoid}.footer{color:#333}.jump{display:none}.locale-panel[hidden]{display:none!important}}</style>
+</head>
+<body>
+<header class="top"><div class="shell top-inner"><div class="identity"><span class="brandmark" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="15" rx="2"/><path d="m3 7 9 6 9-6"/><path d="M7 22h10"/></svg></span><div><div class="brandtext">THUNDERBIRD MBOX MOVER</div><div class="brandsub">MADE BY DOUGLAS SANCHES</div></div></div><div class="langs" role="group" aria-label="Documentation language"><button type="button" class="lang-btn" data-switch-language="en" aria-pressed="true" lang="en">English</button><button type="button" class="lang-btn" data-switch-language="es" aria-pressed="false" lang="es">Español</button><button type="button" class="lang-btn" data-switch-language="pt-BR" aria-pressed="false" lang="pt-BR">Português (BR)</button></div></div></header>
+<div class="locale-panel" data-locale-panel="en" lang="en" >
+<section class="hero"><div class="shell hero-inner"><div class="eyebrow"><span class="pulse"></span>Documentation / v1.9.1 · Current documentation</div><h1>Thunderbird<br><span>MBOX Mover</span></h1><div class="tagline">A local-first mailbox archive utility</div><p class="subtitle">Move downloaded Thunderbird IMAP mailboxes into Local Folders without duplicating large MBOX files on the same volume. Interactive account selection, progress monitoring, and transaction recovery for Windows and Linux.</p><div class="jump"><a href="#en-3">Windows instructions <span aria-hidden="true">↘</span></a><a href="#en-4" class="secondary">Linux instructions <span aria-hidden="true">↘</span></a></div><div class="meta"><div class="meta-item"><div class="meta-label">Created</div><div class="meta-value">November 2, 2026</div></div><div class="meta-item"><div class="meta-label">Release date</div><div class="meta-value">November 14, 2026</div></div><div class="meta-item"><div class="meta-label">Numbered versions</div><div class="meta-value">11 releases · v1.0–v1.9.1</div></div><div class="meta-item"><div class="meta-label">Creator &amp; owner</div><div class="meta-value">Douglas Sanches</div></div></div></div></section>
+<div class="shell layout"><aside class="side"><div class="side-head">ON THIS PAGE</div><nav aria-label="ON THIS PAGE"><a href="#en-1">Overview</a><a href="#en-2">Requirements</a><a href="#en-3">Windows 11</a><a href="#en-4">Linux</a><a href="#en-5">Using the app</a><a href="#en-6">Safety &amp; limitations</a><a href="#en-7">Version history</a><a href="#en-8">Ownership</a></nav><div class="side-note">Works offline · No external fonts, scripts, or services required</div></aside><main class="main">
+<section class="section" id="en-1"><div class="secnumber">01 / Start here</div><h2>What this program does</h2><p>Thunderbird MBOX Mover finds Thunderbird profiles and their IMAP accounts, lets the user choose what to process, and relocates locally stored MBOX files into Thunderbird Local Folders. It keeps the folder hierarchy and creates empty parent markers when needed.</p><div class="feature-grid"><div class="feature"><div class="feature-head"><span class="square">01</span>Automatic discovery</div><p>Scans standard profiles plus supported Linux Snap/Flatpak locations, then shows available choices.</p></div><div class="feature"><div class="feature-head"><span class="square">02</span>You stay in control</div><p>Choose the profile and the IMAP account. A dry run shows what would happen before the real move.</p></div><div class="feature"><div class="feature-head"><span class="square">03</span>No bulk copying</div><p>Uses same-volume filesystem renames, avoiding another full 26+ GB copy.</p></div><div class="feature"><div class="feature-head"><span class="square">04</span>Progress &amp; recovery</div><p>Reports mailbox count and progress, with a transaction journal for interrupted operations.</p></div></div></section>
+<section class="section" id="en-2"><div class="secnumber">02 / System</div><h2>Requirements</h2><ul class="req-list"><li>Windows 11 with Windows PowerShell and the included <code>.cmd</code> launcher; no Python required.</li><li>Linux with Bash, Python 3 (standard library), and an interactive terminal at least 68 × 20.</li><li>Thunderbird must be completely closed during moves and recovery. The selected account should have its messages fully downloaded for offline use.</li><li>Source and destination must be on the same filesystem / volume. The utility does not perform a cross-volume data copy.</li></ul></section>
+<section class="section" id="en-3"><div class="secnumber">03 / Windows</div><h2>Run on Windows 11</h2><div class="step"><span class="step-num">01</span><p>Extract the <strong>Windows</strong> folder from the v1.9.1 ZIP. Keep <code>START_Windows.cmd</code> and <code>Thunderbird_MBOX_Mover_Windows.ps1</code> together.</p></div><div class="step"><span class="step-num">02</span><p>Close Thunderbird completely.</p></div><div class="step"><span class="step-num">03</span><p>Double-click <code>START_Windows.cmd</code>. No administrator privileges are normally required.</p></div><div class="step"><span class="step-num">04</span><p>Select a discovered profile, then select the IMAP account you want to process.</p></div><div class="step"><span class="step-num">05</span><p>Use <strong>[2] Dry run</strong> first; then <strong>[3] Move</strong> to confirm the chosen account.</p></div><div class="note">If an older operation left a journal, use <strong>[4] Recovery</strong> before starting another move. Version 1.9 includes compatibility with interrupted Windows v1.8 journals.</div></section>
+<section class="section" id="en-4"><div class="secnumber">04 / Linux</div><h2>Run on Linux</h2><p>Extract the Linux folder from the ZIP, open a terminal in that folder, then run:</p><div class="terminal" role="region" aria-label="Linux terminal command"><div class="term-bar"><span class="term-dot"></span><span class="term-dot"></span><span class="term-dot"></span><span class="cap">bash</span></div><pre>chmod +x Thunderbird_MBOX_Mover_Linux_v1.9.1.sh
+./Thunderbird_MBOX_Mover_Linux_v1.9.1.sh</pre></div><div class="step"><span class="step-num">01</span><p>Close Thunderbird completely.</p></div><div class="step"><span class="step-num">02</span><p>Choose your Thunderbird profile from the automatically discovered list.</p></div><div class="step"><span class="step-num">03</span><p>Review the IMAP accounts and choose which one to simulate or move.</p></div><div class="note">The Linux variant supports regular Thunderbird profiles, Snap, Flatpak, and common portable locations. Profile discovery is automatic; <strong>selection is yours</strong>.</div></section>
+<section class="section" id="en-5"><div class="secnumber">05 / Interface</div><h2>Main menu</h2><p>Both editions use these same core actions. Menu wording may differ slightly between platforms.</p><div class="menu-table"><div class="menu-row"><div><span class="key">[1]</span></div><b>Inventory</b><div>List accounts, mailbox files, and detected folders without changes.</div></div><div class="menu-row"><div><span class="key">[2]</span></div><b>Dry run</b><div>Choose an account and preview the operation; nothing moves.</div></div><div class="menu-row"><div><span class="key">[3]</span></div><b>Move</b><div>Choose an account and confirm relocation to Local Folders.</div></div><div class="menu-row"><div><span class="key">[4]</span></div><b>Recovery</b><div>Inspect and recover a pending or interrupted transaction.</div></div><div class="menu-row"><div><span class="key">[5]</span></div><b>Change profile</b><div>Choose a different discovered Thunderbird profile.</div></div><div class="menu-row"><div><span class="key">[0]</span></div><b>Exit</b><div>Close the application.</div></div></div></section>
+<section class="section" id="en-6"><div class="secnumber">06 / Data integrity</div><h2>Safety &amp; limitations</h2><div class="warning"><h3>⚠ Read this before moving corporate email</h3><p>This utility performs a <strong>move</strong>, not an independent backup. Verify archived messages and attachments with Thunderbird <strong>offline</strong> before reconnecting the old IMAP account. Do not delete recovery journals.</p></div><div class="safety-grid"><div class="safe"><h3>Offline cache ≠ full server mailbox</h3><p>The app relocates MBOX data already on disk. It does not download mail from IMAP, verify server completeness, or remove messages from the server. Reconnection may download them again.</p></div><div class="safe"><h3>.msf files are indexes</h3><p>An index-only folder contains no locally available MBOX message content. The app can create empty folder markers, but it cannot invent missing emails.</p></div><div class="safe"><h3>Partial folder structures</h3><p>A missing parent MBOX can be represented by an empty file so nested folders display properly. This is a structural placeholder, not a message archive.</p></div><div class="safe"><h3>Errors and rollback</h3><p>If a move fails, inspect the result and use Recovery. Do not delete or manually edit the <code>.tb-mbox-mover-journals</code> directory.</p></div></div><div class="note"><strong>Verification note v1.9.1</strong> — The tool checks whether an MBOX actually exists before showing INDEX ONLY, including case/Unicode mismatches. An .msf by itself still cannot recover mail that was never downloaded.</div><div class="note"><strong>Platform validation</strong> — Linux v1.9.1 was checked against simulated Thunderbird profiles. Windows v1.9 was tested successfully by the project owner; the new Windows v1.9.1 inventory changes have not yet been validated on Windows 11. Neither is a substitute for verification of each corporate mailbox after movement.</div></section>
+<section class="section" id="en-7"><div class="secnumber">07 / Changelog</div><h2>Development history</h2><p>Eleven numbered releases from v1.0 through v1.9.1 were produced between November 2 and November 14, 2026. Some iterations targeted only one operating system. The items below summarize major changes, not independent compatibility certifications.</p><div class="history-table"><div class="history-row"><div class="version-label">v1.0</div><div>Initial Linux/Windows terminal application concept, menu and mailbox movement.</div></div><div class="history-row"><div class="version-label">v1.1</div><div>Account and folder discovery, expanded inventory.</div></div><div class="history-row"><div class="version-label">v1.2</div><div>Startup and profile-selection flow adjustments.</div></div><div class="history-row"><div class="version-label">v1.3</div><div>Profile discovery refinements and interactive selection.</div></div><div class="history-row"><div class="version-label">v1.4</div><div>Linux Thunderbird lock detection and dry-run flow fixes.</div></div><div class="history-row"><div class="version-label">v1.5</div><div>Gmail-style folder trees, missing parent markers and index-only folder handling.</div></div><div class="history-row"><div class="version-label">v1.6</div><div>Windows account-first selection and per-account error handling.</div></div><div class="history-row"><div class="version-label">v1.7</div><div>Safer direct rename of existing MBOX files; fewer unnecessary content reads.</div></div><div class="history-row"><div class="version-label">v1.8</div><div>Empty-folder markers and unindexed Trash handling; move/recovery refinements.</div></div><div class="history-row"><div class="version-label">v1.9</div><div>Windows journal-writing and rollback compatibility fixes; corresponding Linux package.</div></div><div class="history-row"><div class="version-label">v1.9.1</div><div>Recheck MBOX existence before reporting INDEX ONLY; protect existing files from empty placeholders on Windows and Linux.</div></div></div></section>
+<section class="section" id="en-8"><div class="secnumber">08 / Credits</div><h2>Project ownership</h2><div class="owner-card"><div class="by">MADE BY</div><h3>Douglas Sanches</h3><p><strong>Douglas Sanches</strong> is the creator, named author, and owner of Thunderbird MBOX Mover. The “Made by Douglas Sanches” credit appears in the application and this documentation.</p><small>No third-party license terms are asserted by this README. Distribution and reuse terms should be set by the owner.</small></div></section>
+</main></div><footer class="footer"><div class="shell"><span>© 2026 Douglas Sanches · Thunderbird MBOX Mover · Documentation v1.9.1</span><span>Works offline · No external fonts, scripts, or services required</span></div></footer></div>
+<div class="locale-panel" data-locale-panel="es" lang="es" hidden>
+<section class="hero"><div class="shell hero-inner"><div class="eyebrow"><span class="pulse"></span>Documentación / v1.9.1 · Documentación actual</div><h1>Thunderbird<br><span>MBOX Mover</span></h1><div class="tagline">Una herramienta local para archivar buzones</div><p class="subtitle">Mueve los buzones IMAP descargados de Thunderbird a Carpetas locales sin duplicar grandes archivos MBOX en el mismo volumen. Selección interactiva de cuentas, progreso y recuperación de operaciones en Windows y Linux.</p><div class="jump"><a href="#es-3">Instrucciones Windows <span aria-hidden="true">↘</span></a><a href="#es-4" class="secondary">Instrucciones Linux <span aria-hidden="true">↘</span></a></div><div class="meta"><div class="meta-item"><div class="meta-label">Creado</div><div class="meta-value">2 de noviembre de 2026</div></div><div class="meta-item"><div class="meta-label">Fecha de la versión</div><div class="meta-value">14 de noviembre de 2026</div></div><div class="meta-item"><div class="meta-label">Versiones numeradas</div><div class="meta-value">11 versiones · v1.0–v1.9.1</div></div><div class="meta-item"><div class="meta-label">Creador y propietario</div><div class="meta-value">Douglas Sanches</div></div></div></div></section>
+<div class="shell layout"><aside class="side"><div class="side-head">EN ESTA PÁGINA</div><nav aria-label="EN ESTA PÁGINA"><a href="#es-1">Descripción</a><a href="#es-2">Requisitos</a><a href="#es-3">Windows 11</a><a href="#es-4">Linux</a><a href="#es-5">Cómo usarlo</a><a href="#es-6">Seguridad y límites</a><a href="#es-7">Historial</a><a href="#es-8">Propiedad</a></nav><div class="side-note">Funciona sin conexión · Sin fuentes, scripts ni servicios externos</div></aside><main class="main">
+<section class="section" id="es-1"><div class="secnumber">01 / Comenzá acá</div><h2>Qué hace el programa</h2><p>Thunderbird MBOX Mover detecta perfiles de Thunderbird y sus cuentas IMAP, permite elegir qué procesar y mueve los archivos MBOX guardados localmente a las Carpetas locales de Thunderbird. Conserva las subcarpetas y crea marcadores vacíos cuando hacen falta.</p><div class="feature-grid"><div class="feature"><div class="feature-head"><span class="square">01</span>Detección automática</div><p>Busca perfiles estándar y ubicaciones Snap/Flatpak compatibles en Linux, y muestra las opciones encontradas.</p></div><div class="feature"><div class="feature-head"><span class="square">02</span>Vos elegís</div><p>Elegís el perfil y la cuenta IMAP. La simulación permite revisar qué pasaría antes de mover nada.</p></div><div class="feature"><div class="feature-head"><span class="square">03</span>Sin copiar todo</div><p>Usa cambios de nombre dentro del mismo volumen para evitar duplicar otros 26 GB o más.</p></div><div class="feature"><div class="feature-head"><span class="square">04</span>Progreso y recuperación</div><p>Muestra el progreso, la cantidad de buzones y un registro para recuperar operaciones interrumpidas.</p></div></div></section>
+<section class="section" id="es-2"><div class="secnumber">02 / System</div><h2>Requisitos</h2><ul class="req-list"><li>Windows 11 con Windows PowerShell y el lanzador <code>.cmd</code> incluido; no necesita Python.</li><li>Linux con Bash, Python 3 (biblioteca estándar) y terminal interactiva de al menos 68 × 20.</li><li>Thunderbird debe estar completamente cerrado durante movimientos y recuperaciones. Los mensajes de la cuenta deben estar descargados para uso sin conexión.</li><li>Origen y destino deben estar en el mismo sistema de archivos o volumen. La herramienta no copia datos entre volúmenes.</li></ul></section>
+<section class="section" id="es-3"><div class="secnumber">03 / Windows</div><h2>Ejecutar en Windows 11</h2><div class="step"><span class="step-num">01</span><p>Extraé la carpeta <strong>Windows</strong> del ZIP v1.9.1. Mantené juntos <code>START_Windows.cmd</code> y <code>Thunderbird_MBOX_Mover_Windows.ps1</code>.</p></div><div class="step"><span class="step-num">02</span><p>Cerrá Thunderbird completamente.</p></div><div class="step"><span class="step-num">03</span><p>Hacé doble clic en <code>START_Windows.cmd</code>. Normalmente no requiere privilegios de administrador.</p></div><div class="step"><span class="step-num">04</span><p>Elegí un perfil detectado y después la cuenta IMAP que querés procesar.</p></div><div class="step"><span class="step-num">05</span><p>Probá primero <strong>[2] Dry run</strong>; después <strong>[3] Move</strong> para confirmar esa cuenta.</p></div><div class="note">Si existe un registro pendiente de una versión anterior, usá <strong>[4] Recovery</strong> antes de iniciar otro movimiento. La v1.9.1 es compatible con registros interrumpidos de Windows v1.8.</div></section>
+<section class="section" id="es-4"><div class="secnumber">04 / Linux</div><h2>Ejecutar en Linux</h2><p>Extraé la carpeta Linux del ZIP, abrí una terminal allí y ejecutá:</p><div class="terminal" role="region" aria-label="Linux terminal command"><div class="term-bar"><span class="term-dot"></span><span class="term-dot"></span><span class="term-dot"></span><span class="cap">bash</span></div><pre>chmod +x Thunderbird_MBOX_Mover_Linux_v1.9.1.sh
+./Thunderbird_MBOX_Mover_Linux_v1.9.1.sh</pre></div><div class="step"><span class="step-num">01</span><p>Cerrá Thunderbird completamente.</p></div><div class="step"><span class="step-num">02</span><p>Elegí tu perfil de Thunderbird entre los detectados automáticamente.</p></div><div class="step"><span class="step-num">03</span><p>Revisá las cuentas IMAP y elegí cuál querés simular o mover.</p></div><div class="note">La versión Linux admite perfiles comunes de Thunderbird, Snap, Flatpak y rutas portátiles habituales. La búsqueda es automática; <strong>la elección es tuya</strong>.</div></section>
+<section class="section" id="es-5"><div class="secnumber">05 / Interface</div><h2>Menú principal</h2><p>Las dos ediciones ofrecen estas funciones principales. El texto del menú puede variar levemente según el sistema.</p><div class="menu-table"><div class="menu-row"><div><span class="key">[1]</span></div><b>Inventario</b><div>Lista cuentas, archivos MBOX y carpetas sin modificar nada.</div></div><div class="menu-row"><div><span class="key">[2]</span></div><b>Simulación</b><div>Elegí una cuenta y revisá el resultado previsto; no se mueve nada.</div></div><div class="menu-row"><div><span class="key">[3]</span></div><b>Mover</b><div>Elegí una cuenta y confirmá el movimiento a Carpetas locales.</div></div><div class="menu-row"><div><span class="key">[4]</span></div><b>Recuperación</b><div>Inspecciona y recupera una operación pendiente o interrumpida.</div></div><div class="menu-row"><div><span class="key">[5]</span></div><b>Cambiar perfil</b><div>Selecciona otro perfil de Thunderbird detectado.</div></div><div class="menu-row"><div><span class="key">[0]</span></div><b>Salir</b><div>Cierra la aplicación.</div></div></div></section>
+<section class="section" id="es-6"><div class="secnumber">06 / Data integrity</div><h2>Seguridad y limitaciones</h2><div class="warning"><h3>⚠ Leé esto antes de mover correos corporativos</h3><p>Esta herramienta <strong>mueve</strong> archivos; no crea una copia de seguridad independiente. Verificá los mensajes y adjuntos en Thunderbird <strong>sin conexión</strong> antes de reconectar la cuenta IMAP anterior. No elimines los registros de recuperación.</p></div><div class="safety-grid"><div class="safe"><h3>Caché sin conexión ≠ buzón completo</h3><p>La herramienta mueve datos MBOX que ya están en disco. No descarga del servidor IMAP, no comprueba que esté completo ni borra mensajes remotos. Al reconectar, pueden descargarse nuevamente.</p></div><div class="safe"><h3>Los .msf son índices</h3><p>Una carpeta con solo índice no contiene mensajes MBOX locales. Se pueden crear marcadores vacíos, pero no recuperar correos inexistentes en disco.</p></div><div class="safe"><h3>Carpetas y subcarpetas</h3><p>Si falta un MBOX padre, puede crearse un archivo vacío para mostrar bien las subcarpetas. Es un marcador estructural, no un archivo con mensajes.</p></div><div class="safe"><h3>Errores y restauración</h3><p>Si el movimiento falla, revisá el resultado y usá Recovery. No elimines ni modifiques manualmente <code>.tb-mbox-mover-journals</code>.</p></div></div><div class="note"><strong>Comprobación v1.9.1</strong> — Se verifica que el MBOX exista realmente antes de mostrar INDEX ONLY, incluso cuando hay diferencias de mayúsculas o Unicode. Un archivo .msf aislado no recupera mensajes sin descargar.</div><div class="note"><strong>Validación por sistema</strong> — Linux v1.9.1 se probó con perfiles simulados de Thunderbird. Windows v1.9 fue probado por el propietario, pero el nuevo inventario de Windows v1.9.1 todavía no fue validado en Windows 11. En ambos casos, hay que verificar cada buzón corporativo después del movimiento.</div></section>
+<section class="section" id="es-7"><div class="secnumber">07 / Changelog</div><h2>Historial de desarrollo</h2><p>Se crearon once versiones numeradas, desde v1.0 hasta v1.9.1, entre el 2 y el 14 de noviembre de 2026. Algunas versiones se publicaron solo para un sistema operativo. Este resumen indica cambios principales, no certificaciones de compatibilidad.</p><div class="history-table"><div class="history-row"><div class="version-label">v1.0</div><div>Concepto inicial para Linux/Windows con menú y movimiento de buzones.</div></div><div class="history-row"><div class="version-label">v1.1</div><div>Detección de cuentas y carpetas; inventario ampliado.</div></div><div class="history-row"><div class="version-label">v1.2</div><div>Ajustes al inicio y a la selección de perfiles.</div></div><div class="history-row"><div class="version-label">v1.3</div><div>Mejoras en detección de perfiles y selección interactiva.</div></div><div class="history-row"><div class="version-label">v1.4</div><div>Correcciones Linux para bloqueo de Thunderbird y simulación.</div></div><div class="history-row"><div class="version-label">v1.5</div><div>Árboles de carpetas Gmail, MBOX padres ausentes y carpetas solo con índice.</div></div><div class="history-row"><div class="version-label">v1.6</div><div>Selección de cuenta primero en Windows y errores aislados por cuenta.</div></div><div class="history-row"><div class="version-label">v1.7</div><div>Movimiento directo mediante cambio de nombre y menos lecturas innecesarias.</div></div><div class="history-row"><div class="version-label">v1.8</div><div>Marcadores para carpetas vacías, Trash sin índice y mejoras de recuperación.</div></div><div class="history-row"><div class="version-label">v1.9</div><div>Correcciones del registro de Windows y de restauración; paquete Linux equivalente.</div></div><div class="history-row"><div class="version-label">v1.9.1</div><div>Segunda comprobación de los MBOX antes de indicar INDEX ONLY, sin sobrescribir archivos existentes, en Windows y Linux.</div></div></div></section>
+<section class="section" id="es-8"><div class="secnumber">08 / Credits</div><h2>Propiedad del proyecto</h2><div class="owner-card"><div class="by">MADE BY</div><h3>Douglas Sanches</h3><p><strong>Douglas Sanches</strong> es el creador, autor y propietario de Thunderbird MBOX Mover. El crédito “Made by Douglas Sanches” figura en la aplicación y esta documentación.</p><small>Este README no establece condiciones de licencia de terceros. El propietario debe definir las condiciones de distribución y reutilización.</small></div></section>
+</main></div><footer class="footer"><div class="shell"><span>© 2026 Douglas Sanches · Thunderbird MBOX Mover · Documentación v1.9.1</span><span>Funciona sin conexión · Sin fuentes, scripts ni servicios externos</span></div></footer></div>
+<div class="locale-panel" data-locale-panel="pt-BR" lang="pt-BR" hidden>
+<section class="hero"><div class="shell hero-inner"><div class="eyebrow"><span class="pulse"></span>Documentação / v1.9.1 · Documentação atual</div><h1>Thunderbird<br><span>MBOX Mover</span></h1><div class="tagline">Uma ferramenta local para arquivar caixas de e-mail</div><p class="subtitle">Move caixas IMAP já baixadas no Thunderbird para Pastas Locais sem duplicar arquivos MBOX grandes na mesma unidade. Seleção interativa de contas, acompanhamento do progresso e recuperação no Windows e no Linux.</p><div class="jump"><a href="#ptBR-3">Instruções Windows <span aria-hidden="true">↘</span></a><a href="#ptBR-4" class="secondary">Instruções Linux <span aria-hidden="true">↘</span></a></div><div class="meta"><div class="meta-item"><div class="meta-label">Criado em</div><div class="meta-value">2 de novembro de 2026</div></div><div class="meta-item"><div class="meta-label">Lançamento atual</div><div class="meta-value">14 de novembro de 2026</div></div><div class="meta-item"><div class="meta-label">Versões numeradas</div><div class="meta-value">11 versões · v1.0–v1.9.1</div></div><div class="meta-item"><div class="meta-label">Criador e proprietário</div><div class="meta-value">Douglas Sanches</div></div></div></div></section>
+<div class="shell layout"><aside class="side"><div class="side-head">NESTA PÁGINA</div><nav aria-label="NESTA PÁGINA"><a href="#ptBR-1">Visão geral</a><a href="#ptBR-2">Requisitos</a><a href="#ptBR-3">Windows 11</a><a href="#ptBR-4">Linux</a><a href="#ptBR-5">Como usar</a><a href="#ptBR-6">Segurança e limites</a><a href="#ptBR-7">Histórico</a><a href="#ptBR-8">Autoria</a></nav><div class="side-note">Funciona offline · Sem fontes, scripts ou serviços externos</div></aside><main class="main">
+<section class="section" id="ptBR-1"><div class="secnumber">01 / Comece por aqui</div><h2>O que o programa faz</h2><p>O Thunderbird MBOX Mover encontra os perfis do Thunderbird e suas contas IMAP, permite escolher o que processar e move os arquivos MBOX armazenados localmente para as Pastas Locais do Thunderbird. Ele preserva as subpastas e cria arquivos-pai vazios quando necessário.</p><div class="feature-grid"><div class="feature"><div class="feature-head"><span class="square">01</span>Identificação automática</div><p>Procura perfis padrão e locais compatíveis com Snap/Flatpak no Linux, exibindo as opções encontradas.</p></div><div class="feature"><div class="feature-head"><span class="square">02</span>Você escolhe</div><p>Você seleciona o perfil e a conta IMAP. A simulação mostra o que vai acontecer antes de mover qualquer coisa.</p></div><div class="feature"><div class="feature-head"><span class="square">03</span>Sem duplicar tudo</div><p>Usa renomeação dentro da mesma unidade para evitar copiar mais 26 GB ou qualquer outro volume grande.</p></div><div class="feature"><div class="feature-head"><span class="square">04</span>Progresso e recuperação</div><p>Mostra quantidade de MBOX, andamento e um diário de transação para recuperar operações interrompidas.</p></div></div></section>
+<section class="section" id="ptBR-2"><div class="secnumber">02 / System</div><h2>Requisitos</h2><ul class="req-list"><li>Windows 11 com Windows PowerShell e o inicializador <code>.cmd</code> incluído; não precisa de Python.</li><li>Linux com Bash, Python 3 (biblioteca padrão) e terminal interativo de pelo menos 68 × 20.</li><li>O Thunderbird deve estar totalmente fechado durante movimentações e recuperações. As mensagens da conta devem estar baixadas para uso offline.</li><li>Origem e destino precisam estar na mesma unidade / sistema de arquivos. O utilitário não copia dados entre unidades.</li></ul></section>
+<section class="section" id="ptBR-3"><div class="secnumber">03 / Windows</div><h2>Executar no Windows 11</h2><div class="step"><span class="step-num">01</span><p>Extraia a pasta <strong>Windows</strong> do ZIP v1.9.1. Mantenha <code>START_Windows.cmd</code> e <code>Thunderbird_MBOX_Mover_Windows.ps1</code> juntos.</p></div><div class="step"><span class="step-num">02</span><p>Feche completamente o Thunderbird.</p></div><div class="step"><span class="step-num">03</span><p>Dê dois cliques em <code>START_Windows.cmd</code>. Normalmente não é necessário executar como administrador.</p></div><div class="step"><span class="step-num">04</span><p>Selecione um dos perfis identificados e, depois, a conta IMAP que deseja processar.</p></div><div class="step"><span class="step-num">05</span><p>Faça primeiro <strong>[2] Dry run</strong> e depois <strong>[3] Move</strong> para confirmar a conta escolhida.</p></div><div class="note">Se existir um diário de uma operação antiga pendente, use <strong>[4] Recovery</strong> antes de iniciar outra movimentação. A v1.9.1 reconhece diários interrompidos da versão Windows v1.8.</div></section>
+<section class="section" id="ptBR-4"><div class="secnumber">04 / Linux</div><h2>Executar no Linux</h2><p>Extraia a pasta Linux do ZIP, abra um terminal nela e execute:</p><div class="terminal" role="region" aria-label="Linux terminal command"><div class="term-bar"><span class="term-dot"></span><span class="term-dot"></span><span class="term-dot"></span><span class="cap">bash</span></div><pre>chmod +x Thunderbird_MBOX_Mover_Linux_v1.9.1.sh
+./Thunderbird_MBOX_Mover_Linux_v1.9.1.sh</pre></div><div class="step"><span class="step-num">01</span><p>Feche completamente o Thunderbird.</p></div><div class="step"><span class="step-num">02</span><p>Selecione seu perfil entre os perfis encontrados automaticamente.</p></div><div class="step"><span class="step-num">03</span><p>Confira as contas IMAP e escolha qual deseja simular ou mover.</p></div><div class="note">A edição Linux identifica perfis comuns do Thunderbird, Snap, Flatpak e alguns locais portáteis. A busca é automática, mas <strong>quem escolhe o perfil é você</strong>.</div></section>
+<section class="section" id="ptBR-5"><div class="secnumber">05 / Interface</div><h2>Menu principal</h2><p>As duas versões oferecem essas funções principais. A descrição exata do menu pode variar um pouco conforme o sistema.</p><div class="menu-table"><div class="menu-row"><div><span class="key">[1]</span></div><b>Inventário</b><div>Lista contas, arquivos MBOX e pastas identificadas, sem alterar nada.</div></div><div class="menu-row"><div><span class="key">[2]</span></div><b>Simulação</b><div>Escolhe uma conta e mostra o resultado previsto; nada é movido.</div></div><div class="menu-row"><div><span class="key">[3]</span></div><b>Mover</b><div>Escolhe uma conta e confirma a movimentação para Pastas Locais.</div></div><div class="menu-row"><div><span class="key">[4]</span></div><b>Recuperação</b><div>Verifica e recupera uma operação pendente ou interrompida.</div></div><div class="menu-row"><div><span class="key">[5]</span></div><b>Trocar perfil</b><div>Seleciona outro perfil do Thunderbird identificado.</div></div><div class="menu-row"><div><span class="key">[0]</span></div><b>Sair</b><div>Encerra o aplicativo.</div></div></div></section>
+<section class="section" id="ptBR-6"><div class="secnumber">06 / Data integrity</div><h2>Segurança e limitações</h2><div class="warning"><h3>⚠ Leia antes de mover e-mails corporativos</h3><p>Este utilitário <strong>move</strong> arquivos, mas não cria uma segunda cópia de backup. Confira mensagens e anexos com o Thunderbird <strong>offline</strong> antes de reconectar a conta IMAP antiga. Não exclua os diários de recuperação.</p></div><div class="safety-grid"><div class="safe"><h3>Cache offline ≠ caixa completa no servidor</h3><p>O programa move MBOX já existentes no disco. Não baixa mensagens do IMAP, não verifica se o servidor foi inteiramente sincronizado e não exclui mensagens remotas. Ao reconectar, elas podem ser baixadas de novo.</p></div><div class="safe"><h3>Arquivos .msf são índices</h3><p>Uma pasta que contém só o índice não possui conteúdo MBOX disponível localmente. É possível criar marcadores vazios, mas não recriar mensagens que não estão no disco.</p></div><div class="safe"><h3>Estrutura das subpastas</h3><p>Se faltar um MBOX pai, o programa pode criar um arquivo vazio para o Thunderbird mostrar corretamente a hierarquia. Isso preserva a estrutura, não o conteúdo de e-mails ausentes.</p></div><div class="safe"><h3>Falhas e restauração</h3><p>Se a movimentação falhar, verifique o resultado e use Recovery. Não apague nem edite manualmente o diretório <code>.tb-mbox-mover-journals</code>.</p></div></div><div class="note"><strong>Verificação v1.9.1</strong> — O aplicativo reconfirma a existência do MBOX antes de mostrar INDEX ONLY, inclusive diante de diferenças de maiúsculas e Unicode. Um .msf isolado continua sem recuperar mensagens não baixadas.</div><div class="note"><strong>Validação por plataforma</strong> — A versão Linux v1.9.1 foi testada com perfis simulados do Thunderbird. A versão Windows v1.9 foi testada pelo proprietário, mas as alterações de inventário da Windows v1.9.1 ainda não foram validadas no Windows 11. Isso não elimina a necessidade de conferir cada caixa corporativa depois da movimentação.</div></section>
+<section class="section" id="ptBR-7"><div class="secnumber">07 / Changelog</div><h2>Histórico de desenvolvimento</h2><p>Foram criadas 11 versões numeradas, de v1.0 até v1.9.1, entre 2 e 14 de novembro de 2026. Algumas versões foram específicas de um sistema operacional. A lista resume os principais ajustes, não certificações individuais de compatibilidade.</p><div class="history-table"><div class="history-row"><div class="version-label">v1.0</div><div>Primeiro conceito para Linux/Windows, menu e movimentação de caixas.</div></div><div class="history-row"><div class="version-label">v1.1</div><div>Identificação de contas e pastas, com inventário ampliado.</div></div><div class="history-row"><div class="version-label">v1.2</div><div>Ajustes na abertura e escolha de perfis.</div></div><div class="history-row"><div class="version-label">v1.3</div><div>Melhorias na descoberta de perfis e na seleção interativa.</div></div><div class="history-row"><div class="version-label">v1.4</div><div>Correções no Linux para detecção do bloqueio do Thunderbird e simulação.</div></div><div class="history-row"><div class="version-label">v1.5</div><div>Tratamento de pastas Gmail, arquivos-pai ausentes e índices isolados.</div></div><div class="history-row"><div class="version-label">v1.6</div><div>Seleção prévia de contas no Windows e tratamento de erros por conta.</div></div><div class="history-row"><div class="version-label">v1.7</div><div>Movimentação direta por renomeação e menos leituras desnecessárias.</div></div><div class="history-row"><div class="version-label">v1.8</div><div>Marcadores para pastas vazias, Trash sem índice e melhorias na recuperação.</div></div><div class="history-row"><div class="version-label">v1.9</div><div>Correções do diário e da restauração no Windows; pacote Linux equivalente.</div></div><div class="history-row"><div class="version-label">v1.9.1</div><div>Nova verificação da existência dos MBOX antes do aviso INDEX ONLY e proteção contra marcadores vazios sobre arquivos existentes, no Windows e Linux.</div></div></div></section>
+<section class="section" id="ptBR-8"><div class="secnumber">08 / Credits</div><h2>Autoria e propriedade</h2><div class="owner-card"><div class="by">MADE BY</div><h3>Douglas Sanches</h3><p><strong>Douglas Sanches</strong> é o criador, autor identificado e proprietário do Thunderbird MBOX Mover. O crédito “Made by Douglas Sanches” aparece no programa e nesta documentação.</p><small>Este README não define termos de licença de terceiros. As condições de distribuição e reutilização devem ser estabelecidas pelo proprietário.</small></div></section>
+</main></div><footer class="footer"><div class="shell"><span>© 2026 Douglas Sanches · Thunderbird MBOX Mover · Documentação v1.9.1</span><span>Funciona offline · Sem fontes, scripts ou serviços externos</span></div></footer></div>
+<script>(() => {
+  const buttons = [...document.querySelectorAll('[data-switch-language]')];
+  const panels = [...document.querySelectorAll('[data-locale-panel]')];
+  const supported = ['en','es','pt-BR'];
+  function setLanguage(locale) {
+    if (!supported.includes(locale)) locale = 'en';
+    panels.forEach(panel => { panel.hidden = panel.dataset.localePanel !== locale; });
+    buttons.forEach(button => { button.setAttribute('aria-pressed', String(button.dataset.switchLanguage === locale)); });
+    document.documentElement.lang = locale;
+    document.title = 'Thunderbird MBOX Mover v1.9.1 · ' + {en:'Documentation',es:'Documentación','pt-BR':'Documentação'}[locale];
+    const active = document.querySelector('[data-locale-panel="'+locale+'"]');
+    if (active && location.hash) {
+      const id = location.hash.slice(1);
+      if (!active.querySelector('#' + CSS.escape(id))) history.replaceState(null,'',location.pathname + location.search);
+    }
+    try { localStorage.setItem('tbmbox-readme-lang',locale); } catch(e) {}
+  }
+  buttons.forEach(b => b.addEventListener('click', () => { setLanguage(b.dataset.switchLanguage); window.scrollTo({top:0,behavior:'smooth'}); }));
+  let saved = null;
+  try {saved = localStorage.getItem('tbmbox-readme-lang');} catch(e) {}
+  setLanguage(saved && supported.includes(saved) ? saved : 'en');
+})();</script>
+</body>
+</html>

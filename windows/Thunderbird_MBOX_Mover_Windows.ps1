@@ -1,4 +1,4 @@
-# Thunderbird MBOX Mover for Windows 11 - Version 1.9.1
+﻿# Thunderbird MBOX Mover for Windows 11 - Version 1.9.1
 # Made by Douglas Sanches
 # Native Windows PowerShell 5.1+. No Python required.
 # IMPORTANT: This moves LOCAL, already downloaded MBOX files. It does NOT move
