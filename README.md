@@ -65,7 +65,6 @@ Standard profiles, selected custom locations, and common Snap/Flatpak Thunderbir
 - **Offline cache:** local IMAP files may not contain all messages that are visible in Thunderbird.
 - **Recovery:** unfinished operations must be handled through the built-in Recovery option. Never delete a pending journal or manually delete leftovers until the mailbox state is verified.
 - **Index rebuilding:** creating empty MBOX parent files is supported; this utility does **not** force Thunderbird to rebuild every `.msf` automatically.
-- **Platform testing:** the Windows v1.9.1 inventory fix has not been verified on a real Windows 11 machine in this release; Windows v1.9 worked in field testing. Test with a small, non-critical account first.
 
 > This project is an independent utility and is **not affiliated with or endorsed by Mozilla or the Thunderbird project**.
 
